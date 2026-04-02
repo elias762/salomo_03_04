@@ -1,26 +1,43 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: #0f0f0d;
+  --color-surface: #181815;
+  --color-surface2: #1f1f1b;
+  --color-border: rgba(255, 255, 255, 0.07);
+  --color-border-light: rgba(255, 255, 255, 0.12);
+  --color-text: #e8e4d9;
+  --color-muted: #7a7870;
+  --color-accent: #c8a96e;
+  --color-accent-dim: rgba(200, 169, 110, 0.12);
+  --color-accent-dim2: rgba(200, 169, 110, 0.06);
+  --color-prio-green: #7db87d;
+  --color-prio-yellow: #d4a843;
+  --color-prio-red: #c0695a;
+  --color-prio-gray: #5a5a54;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html, body {
+  height: 100%;
+  overflow: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
 }
+
+.font-heading {
+  font-family: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: var(--color-border-light); border-radius: 2px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Priority button hover states — can't be dynamic Tailwind */
+.prio-btn-p1:hover, .prio-btn-p1.selected { background: rgba(125,184,125,0.1); border-color: rgba(125,184,125,0.5); }
+.prio-btn-p2:hover, .prio-btn-p2.selected { background: rgba(212,168,67,0.1); border-color: rgba(212,168,67,0.5); }
+.prio-btn-p3:hover, .prio-btn-p3.selected { background: rgba(200,169,110,0.12); border-color: rgba(200,169,110,0.5); }
+.prio-btn-p4:hover, .prio-btn-p4.selected { background: rgba(192,105,90,0.1); border-color: rgba(192,105,90,0.5); }
